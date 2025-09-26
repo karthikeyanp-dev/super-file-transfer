@@ -1,0 +1,82 @@
+<div class="upload-container">
+  <div class="header">
+    <h1>Super File Transfer</h1>
+    <p>Share large files up to 5GB securely and easily</p>
+  </div>
+
+  <!-- Upload Area -->
+  <div class="upload-section" *ngIf="!isUploading && !uploadResult && !error">
+    <div 
+      class="drop-zone"
+      [class.drag-over]="isDragOver"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      <div class="drop-content">
+        <div class="upload-icon">📁</div>
+        <h3>Drag and drop your file here</h3>
+        <p>or click to browse</p>
+        <input 
+          type="file" 
+          #fileInput 
+          (change)="onFileSelected($event)" 
+          class="file-input"
+        >
+        <button class="browse-btn" (click)="fileInput.click()">
+          Choose File
+        </button>
+        <div class="file-info">
+          <small>Maximum file size: 5GB</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Progress -->
+  <div class="progress-section" *ngIf="isUploading && uploadProgress">
+    <div class="progress-info">
+      <h3>Uploading: {{ uploadProgress.fileName }}</h3>
+      <p>{{ formatFileSize(uploadProgress.fileSize) }}</p>
+    </div>
+    
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="uploadProgress.progress"></div>
+    </div>
+    
+    <div class="progress-details">
+      <span>{{ uploadProgress.progress }}%</span>
+      <span>{{ uploadProgress.speed }}</span>
+      <span>{{ uploadProgress.chunksCompleted }} / {{ uploadProgress.totalChunks }} chunks</span>
+    </div>
+    
+    <div class="progress-status">
+      <span [ngSwitch]="uploadProgress.status">
+        <span *ngSwitchCase="'initiated'">Preparing upload...</span>
+        <span *ngSwitchCase="'uploading'">Uploading...</span>
+        <span *ngSwitchCase="'completed'">Upload completed!</span>
+        <span *ngSwitchCase="'failed'">Upload failed</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Upload Success -->
+  <div class="success-section" *ngIf="uploadResult && !isUploading">
+    <div class="success-icon">✅</div>
+    <h3>Upload Successful!</h3>
+    <p>Your file has been uploaded successfully.</p>
+    <div class="success-actions">
+      <p>Redirecting to share page...</p>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-section" *ngIf="error">
+    <div class="error-icon">❌</div>
+    <h3>Upload Failed</h3>
+    <p>{{ error }}</p>
+    <button class="retry-btn" (click)="resetUpload()">
+      Try Again
+    </button>
+  </div>
+</div>

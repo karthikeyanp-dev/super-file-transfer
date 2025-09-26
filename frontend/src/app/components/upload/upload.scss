@@ -1,0 +1,206 @@
+.upload-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  
+  h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: #666;
+    font-size: 1.1rem;
+  }
+}
+
+.drop-zone {
+  border: 3px dashed #ddd;
+  border-radius: 12px;
+  padding: 4rem 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: #fafafa;
+  position: relative;
+  
+  &.drag-over {
+    border-color: #007bff;
+    background: #f0f8ff;
+    transform: scale(1.02);
+  }
+  
+  &:hover {
+    border-color: #007bff;
+    background: #f8f9fa;
+  }
+}
+
+.drop-content {
+  .upload-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+  
+  h3 {
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+  }
+  
+  p {
+    color: #666;
+    margin-bottom: 2rem;
+  }
+}
+
+.file-input {
+  display: none;
+}
+
+.browse-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  
+  &:hover {
+    background: #0056b3;
+  }
+}
+
+.file-info {
+  margin-top: 1.5rem;
+  
+  small {
+    color: #999;
+  }
+}
+
+.progress-section {
+  text-align: center;
+  padding: 2rem;
+  
+  .progress-info {
+    margin-bottom: 2rem;
+    
+    h3 {
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+    
+    p {
+      color: #666;
+    }
+  }
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #f0f0f0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    transition: width 0.3s ease;
+  }
+}
+
+.progress-details {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.progress-status {
+  font-weight: 500;
+  color: #007bff;
+}
+
+.success-section, .error-section {
+  text-align: center;
+  padding: 3rem 2rem;
+  
+  .success-icon, .error-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+  
+  h3 {
+    color: #333;
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    color: #666;
+    margin-bottom: 2rem;
+  }
+}
+
+.success-section {
+  .success-icon {
+    color: #28a745;
+  }
+}
+
+.error-section {
+  .error-icon {
+    color: #dc3545;
+  }
+}
+
+.retry-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  
+  &:hover {
+    background: #c82333;
+  }
+}
+
+.success-actions {
+  p {
+    color: #28a745;
+    font-style: italic;
+  }
+}
+
+@media (max-width: 768px) {
+  .upload-container {
+    padding: 1rem;
+  }
+  
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .drop-zone {
+    padding: 2rem 1rem;
+  }
+  
+  .progress-details {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
