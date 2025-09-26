@@ -1,1 +1,127 @@
-<p>share works!</p>
+<div class="share-container">
+  <div class="header">
+    <h1>Super File Transfer</h1>
+    <p>Your file is ready to share!</p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-section" *ngIf="loading">
+    <div class="loading-spinner">⏳</div>
+    <p>Loading file information...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-section" *ngIf="error">
+    <div class="error-icon">❌</div>
+    <h3>Error</h3>
+    <p>{{ error }}</p>
+    <button class="action-btn" (click)="uploadNewFile()">
+      Upload New File
+    </button>
+  </div>
+
+  <!-- File Information -->
+  <div class="share-content" *ngIf="!loading && !error && fileMetadata">
+    <!-- File Details -->
+    <div class="file-info-card">
+      <div class="file-icon">📁</div>
+      <div class="file-details">
+        <h3>{{ fileMetadata.fileName }}</h3>
+        <p class="file-size">{{ formatFileSize(fileMetadata.fileSize) }}</p>
+        <p class="file-expiry">{{ formatExpiryDate(fileMetadata.expiresAt) }}</p>
+        <p class="download-count">Downloads: {{ fileMetadata.downloadCount }}</p>
+      </div>
+      <button class="download-btn" (click)="downloadFile()">
+        ⬇️ Download
+      </button>
+    </div>
+
+    <!-- Share Options -->
+    <div class="share-options">
+      <!-- Share via Link -->
+      <div class="share-method">
+        <h3>📎 Share via Link</h3>
+        <p>Anyone with this link can download your file</p>
+        
+        <div class="link-container">
+          <input 
+            type="text" 
+            [value]="downloadUrl" 
+            readonly 
+            class="link-input"
+            #linkInput
+          >
+          <button 
+            class="copy-btn" 
+            [class.copied]="linkCopied"
+            (click)="copyDownloadLink()"
+            [disabled]="linkCopied"
+          >
+            {{ linkCopied ? '✅ Copied!' : '📋 Copy' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Share via Email -->
+      <div class="share-method">
+        <h3>📧 Share via Email</h3>
+        <p>Send download link directly to recipients</p>
+        
+        <div class="email-form" *ngIf="!emailSent">
+          <div class="form-group">
+            <label for="recipients">Recipients</label>
+            <textarea 
+              id="recipients"
+              [(ngModel)]="emailRecipients"
+              placeholder="Enter email addresses separated by commas, semicolons, or new lines"
+              class="recipients-input"
+              rows="3"
+            ></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message (Optional)</label>
+            <textarea 
+              id="message"
+              [(ngModel)]="emailMessage"
+              placeholder="Add a personal message..."
+              class="message-input"
+              rows="3"
+              maxlength="500"
+            ></textarea>
+            <small class="char-count">{{ emailMessage.length }}/500</small>
+          </div>
+          
+          <button 
+            class="send-email-btn" 
+            (click)="shareViaEmail()"
+            [disabled]="emailSending || !emailRecipients.trim()"
+          >
+            {{ emailSending ? '📤 Sending...' : '📧 Send Email' }}
+          </button>
+          
+          <div class="email-error" *ngIf="emailError">
+            <p>{{ emailError }}</p>
+          </div>
+        </div>
+        
+        <!-- Email Success -->
+        <div class="email-success" *ngIf="emailSent">
+          <div class="success-icon">✅</div>
+          <h4>Email Sent Successfully!</h4>
+          <p>The download link has been sent to the recipients.</p>
+          <button class="action-btn" (click)="emailSent = false">
+            Send to More Recipients
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="share-actions">
+      <button class="secondary-btn" (click)="uploadNewFile()">
+        Upload Another File
+      </button>
+    </div>
+  </div>
+</div>

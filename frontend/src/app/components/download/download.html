@@ -1,1 +1,84 @@
-<p>download works!</p>
+<div class="download-container">
+  <div class="header">
+    <h1>Super File Transfer</h1>
+    <p>Download your file</p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-section" *ngIf="loading">
+    <div class="loading-spinner">⏳</div>
+    <p>Loading file information...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-section" *ngIf="error">
+    <div class="error-icon">❌</div>
+    <h3>File Not Available</h3>
+    <p>{{ error }}</p>
+    <div class="error-actions">
+      <p>This file may have expired or the link is invalid.</p>
+      <button class="action-btn" (click)="uploadNewFile()">
+        Upload New File
+      </button>
+    </div>
+  </div>
+
+  <!-- Download Content -->
+  <div class="download-content" *ngIf="!loading && !error && fileMetadata">
+    <!-- File Information -->
+    <div class="file-info-card">
+      <div class="file-icon">{{ getFileIcon(fileMetadata.mimeType) }}</div>
+      <div class="file-details">
+        <h2>{{ fileMetadata.fileName }}</h2>
+        <p class="file-size">{{ formatFileSize(fileMetadata.fileSize) }}</p>
+        <p class="file-type">{{ fileMetadata.mimeType }}</p>
+        <p class="file-expiry">{{ formatExpiryDate(fileMetadata.expiresAt) }}</p>
+        <p class="download-count">Downloaded {{ fileMetadata.downloadCount }} time{{ fileMetadata.downloadCount !== 1 ? 's' : '' }}</p>
+      </div>
+    </div>
+
+    <!-- Download Actions -->
+    <div class="download-actions">
+      <button 
+        class="download-btn primary" 
+        (click)="downloadFile()"
+        [disabled]="downloading"
+      >
+        {{ downloading ? '⏳ Downloading...' : '⬇️ Download File' }}
+      </button>
+      
+      <div class="secondary-actions">
+        <button class="action-btn secondary" (click)="openInNewTab()">
+          🔗 Open in New Tab
+        </button>
+        <button class="action-btn secondary" (click)="copyDownloadLink()">
+          📋 Copy Link
+        </button>
+      </div>
+    </div>
+
+    <!-- Download Info -->
+    <div class="download-info">
+      <div class="info-item">
+        <h4>🔒 Secure Download</h4>
+        <p>Your download is secure and will start automatically</p>
+      </div>
+      <div class="info-item">
+        <h4>⏱️ File Expiration</h4>
+        <p>{{ formatExpiryDate(fileMetadata.expiresAt) }}</p>
+      </div>
+      <div class="info-item">
+        <h4>📁 File Details</h4>
+        <p>{{ formatFileSize(fileMetadata.fileSize) }} • {{ fileMetadata.mimeType.split('/')[0] }} file</p>
+      </div>
+    </div>
+
+    <!-- Upload New File -->
+    <div class="upload-new">
+      <p>Need to share your own files?</p>
+      <button class="action-btn" (click)="uploadNewFile()">
+        📤 Upload New File
+      </button>
+    </div>
+  </div>
+</div>
